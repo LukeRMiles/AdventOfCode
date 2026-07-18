@@ -15,14 +15,20 @@ def generate_file(year, day, part):
         print(f"File {file_name} already exists.")
         return
 
-    template = f'''from utils import *
+    template = f'''import sys
+import utils.logger as logger_module
+from utils import *
 
+@log({year}, {day}, {part})
 def solution(lines : list[str]):
     total = 0
 
     return total
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "benchmark":
+        logger_module.MODE = "benchmark"
+        
     lines = read_input("{year}/day{day}_input.txt")
 
     print(solution(lines))
